@@ -6,6 +6,51 @@
 document.addEventListener('DOMContentLoaded', () => {
   
   // ==========================================
+  // 0. PRELOADER HIDING LOGIC
+  // ==========================================
+  const preloader = document.getElementById('preloader');
+  
+  if (preloader) {
+    // Prevent scrolling while preloader is active
+    document.body.style.overflow = 'hidden';
+    
+    // We set a minimum time of 2.2 seconds (matching progress bar animation loop)
+    const minPreloaderTime = 2200;
+    const startTime = Date.now();
+    
+    const hidePreloader = () => {
+      const elapsed = Date.now() - startTime;
+      const remainingTime = Math.max(0, minPreloaderTime - elapsed);
+      
+      setTimeout(() => {
+        preloader.classList.add('fade-out');
+        document.body.style.overflow = '';
+        
+        // Remove from DOM after transition completes (800ms matching CSS transition)
+        setTimeout(() => {
+          if (preloader.parentNode) {
+            preloader.remove();
+          }
+        }, 800);
+      }, remainingTime);
+    };
+    
+    // Check if page already loaded
+    if (document.readyState === 'complete') {
+      hidePreloader();
+    } else {
+      window.addEventListener('load', hidePreloader);
+    }
+    
+    // Safety fallback: hide preloader after 4.5 seconds if load event doesn't fire
+    setTimeout(() => {
+      if (document.getElementById('preloader')) {
+        hidePreloader();
+      }
+    }, 4500);
+  }
+
+  // ==========================================
   // 1. HEADER SCROLL EFFECT
   // ==========================================
   const header = document.getElementById('main-header');

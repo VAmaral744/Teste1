@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Living Travertino - Design de interiores premium em Manaus. Projetado por Rocha | ARQ, destacando a elegância do mármore travertino e materiais nobres.">
+  <title>Living Travertino — Rocha | ARQ</title>
+  
+  <!-- Link Stylesheet -->
+  <link rel="stylesheet" href="../style.css">
+  
+  <style>
+    /* Specific styles for Project Pages to guarantee exceptional layouts */
+    .project-hero {
+      position: relative;
+      height: 70vh;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 8%;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .project-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(18, 17, 14, 1) 0%, rgba(18, 17, 14, 0.4) 70%, rgba(18, 17, 14, 0.2) 100%);
+      z-index: 1;
+    }
+    
+    .project-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    
+    .project-specs {
+      padding: 60px 8%;
+      background-color: var(--color-dark-surface);
+      border-bottom: 1px solid var(--color-dark-border);
+    }
+    
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+    
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .spec-label {
+      font-family: var(--font-main);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-ameno);
+    }
+    
+    .spec-val {
+      font-family: var(--font-special);
+      font-size: 1.15rem;
+      color: var(--color-la);
+    }
+    
+    .project-description {
+      padding: 100px 8%;
+      background-color: var(--color-dark-bg);
+    }
+    
+    .desc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+    }
+    
+    .desc-quote {
+      font-size: 1.8rem;
+      font-weight: 100;
+      line-height: 1.4;
+      color: var(--color-text-light);
+      border-left: 2px solid var(--color-alvorecer);
+      padding-left: 30px;
+    }
+    
+    .desc-quote span {
+      color: var(--color-alvorecer);
+      font-weight: 400;
+    }
+    
+    .desc-text {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    
+    /* Elegant Asymmetric Gallery */
+    .project-gallery {
+      padding: 0 8% 120px;
+      background-color: var(--color-dark-bg);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 30px;
+    }
+    
+    .gallery-item {
+      overflow: hidden;
+      border: 1px solid var(--color-dark-border);
+      position: relative;
+      background-color: var(--color-dark-surface);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+    
+    /* Layout styling for sizes */
+    .gallery-size-large {
+      grid-column: span 8;
+      height: 550px;
+    }
+    
+    .gallery-size-small {
+      grid-column: span 4;
+      height: 550px;
+    }
+    
+    .gallery-size-full {
+      grid-column: span 12;
+      height: 600px;
+      margin-top: 10px;
+    }
+    
+    .project-nav-section {
+      padding: 60px 8% 100px;
+      background-color: var(--color-dark-surface);
+      border-top: 1px solid var(--color-dark-border);
+      text-align: center;
+    }
+    
+    .project-nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .btn-nav-proj {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-nevoa);
+      transition: var(--transition-fast);
+    }
+    
+    .btn-nav-proj svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      transition: var(--transition-fast);
+    }
+    
+    .btn-nav-proj:hover {
+      color: var(--color-la);
+    }
+    
+    .btn-nav-prev:hover svg {
+      transform: translateX(-5px);
+    }
+    
+    .btn-nav-next:hover svg {
+      transform: translateX(5px);
+    }
+    
+    .btn-nav-all {
+      font-family: var(--font-special);
+      font-size: 1.1rem;
+      color: var(--color-la);
+      position: relative;
+    }
+    
+    .btn-nav-all::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-alvorecer);
+      transform: scaleX(0.3);
+      transform-origin: center;
+      transition: var(--transition-fast);
+    }
+    
+    .btn-nav-all:hover::after {
+      transform: scaleX(1);
+    }
+    
+    @media (max-width: 992px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+      
+      .desc-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .gallery-size-large, .gallery-size-small, .gallery-size-full {
+        grid-column: span 12;
+        height: 400px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .project-hero {
+        height: 50vh;
+        padding: 40px 5%;
+      }
+      
+      .project-specs {
+        padding: 40px 5%;
+      }
+      
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .project-description {
+        padding: 60px 5%;
+      }
+      
+      .project-gallery {
+        padding: 0 5% 60px;
+      }
+      
+      .project-nav-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================
+       HEADER / NAVIGATION
+       =================================================== -->
+  <header id="main-header" class="scrolled">
+    <div class="nav-container">
+      <a href="../index.html" class="logo" id="header-logo-link">
+        <img src="../images/logos/logo_horizontal_la.png" alt="Rocha | ARQ - Escritório de Arquitetura" id="header-logo-img" style="height: 150px;">
+      </a>
+      
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="../index.html#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="../index.html#pilares" class="nav-link">Pilares</a></li>
+          <li><a href="../index.html#projetos" class="nav-link">Projetos</a></li>
+          <li><a href="../index.html#metodo" class="nav-link">O Método</a></li>
+          <li><a href="../index.html#briefing" class="nav-link">Briefing</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-socials-group" id="header-socials-group">
+        <a href="https://instagram.com/rocha_arch" target="_blank" class="header-social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+        </a>
+        <a href="https://wa.me/5592993579319" target="_blank" class="header-social-icon" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a href="mailto:contato@rafaelrochaarquitetura.com.br" class="header-social-icon" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+      
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================
+       HERO BANNER
+       =================================================== -->
+  <section class="project-hero" style="background-image: url('../images/living_luxo.png');">
+    <div class="project-hero-content reveal">
+      <span class="section-subtitle">Interiores / Living</span>
+      <h1 class="hero-title" style="margin-bottom: 0;">Living Travertino</h1>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       TECHNICAL SPECS
+       =================================================== -->
+  <section class="project-specs">
+    <div class="specs-grid reveal">
+      <div class="spec-item">
+        <span class="spec-label">Localização</span>
+        <span class="spec-val">Manaus, AM</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Área Interna</span>
+        <span class="spec-val">120 m²</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Ano do Projeto</span>
+        <span class="spec-val">2025</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Materialidade</span>
+        <span class="spec-val">Mármore Travertino e Carvalho Escuro</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PROJECT DESCRIPTION
+       =================================================== -->
+  <section class="project-description">
+    <div class="desc-grid">
+      <div class="reveal-left">
+        <div class="desc-quote">
+          "O luxo silencioso se resolve na textura e na proporção. Cada bloco de mármore conta uma história de <span>permanência</span>."
+        </div>
+      </div>
+      
+      <div class="desc-text reveal-right delay-1">
+        <p>
+          O **Living Travertino** foi concebido como o coração social de um apartamento de alto padrão em Manaus. O desafio do projeto consistia em criar um ambiente amplo que convidasse à convivência íntima e, ao mesmo tempo, servisse como espaço de recepção sofisticado, mantendo a sobriedade estética e o aconchego.
+        </p>
+        <p>
+          O elemento central da proposta é a lareira e o painel principal revestidos em placas massivas de mármore Romano Travertino bruto. As irregularidades e porosidades naturais da rocha contrastam perfeitamente com a marcenaria em madeira escura de carvalho e com a delicadeza dos perfis de latão escovado.
+        </p>
+        <p>
+          Para valorizar a textura da pedra e a tridimensionalidade das ripas de madeira, a iluminação desempenha papel cenográfico essencial. Luminárias embutidas e fitas de LED de temperatura quente criam sombras suaves e realces pontuais, gerando uma atmosfera íntima ao anoitecer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       GALLERY
+       =================================================== -->
+  <section class="project-gallery">
+    <div class="gallery-grid">
+      <!-- Imagem 1: Perspectiva de ângulo amplo -->
+      <div class="gallery-item gallery-size-large reveal">
+        <img src="../images/living_travertino_ang.png" alt="Perspectiva ampla do Living com painéis de carvalho e mármore - Living Travertino">
+      </div>
+      
+      <!-- Imagem 2: Close-up de detalhe dos materiais -->
+      <div class="gallery-item gallery-size-small reveal delay-1">
+        <img src="../images/living_travertino_dtl.png" alt="Detalhe do mármore travertino texturizado e prateleira de latão - Living Travertino">
+      </div>
+      
+      <!-- Imagem 3: Vista Principal Integrada -->
+      <div class="gallery-item gallery-size-full reveal">
+        <img src="../images/living_luxo.png" alt="Vista geral integrada do design de interiores premium - Living Travertino">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PROJECT NAVIGATION
+       =================================================== -->
+  <section class="project-nav-section">
+    <div class="project-nav-container">
+      <a href="casa-bosque.html" class="btn-nav-proj btn-nav-prev">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Projeto Anterior
+      </a>
+      
+      <a href="../index.html#projetos" class="btn-nav-all">Voltar ao Portfólio</a>
+      
+      <a href="residencia-aurora.html" class="btn-nav-proj btn-nav-next">
+        Próximo Projeto
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       FOOTER
+       =================================================== -->
+  <footer>
+    <div class="nav-container">
+      <div class="footer-top">
+        <div class="footer-column" style="grid-column: span 1;">
+          <a href="../index.html" class="footer-logo" id="footer-logo-link">
+            <img src="../images/logos/logo_simbolo_la.png" alt="Rocha | ARQ">
+          </a>
+          <p class="footer-tagline">
+            Arquitetura autoral feita para permanecer no tempo. Integração total entre técnica e estética com alto valor de design.
+          </p>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html#home">Início</a></li>
+            <li><a href="../index.html#sobre">Sobre Nós</a></li>
+            <li><a href="../index.html#pilares">Os Pilares</a></li>
+            <li><a href="../index.html#projetos">Portfólio</a></li>
+            <li><a href="../index.html#metodo">O Método</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Escritório</h4>
+          <ul class="footer-links" style="color: var(--color-text-muted);">
+            <li>Av. Mário Ypiranga, 315</li>
+            <li>The Office - Adrianópolis</li>
+            <li>Manaus - AM</li>
+            <li>(92) 99357-9319</li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Social</h4>
+          <div class="footer-socials">
+            <a href="https://instagram.com/rocha_arch" target="_blank" class="social-icon" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Rocha | ARQ. Todos os direitos reservados. Feito com rigor.</p>
+        <div class="footer-bottom-links">
+          <a href="politica.html">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link script -->
+  <script src="../script.js"></script>
+</body>
+</html>
