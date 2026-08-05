@@ -650,7 +650,7 @@ header.scrolled .logo img {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 320px;
+  height: 340px;
 }
 
 .pillar-card:hover {
@@ -1579,12 +1579,191 @@ footer {
   transform: translateY(-2px);
 }
 
-/* Hide header social icons in small viewports and show menu toggle */
+/* Make header social icons responsive in small viewports and show menu toggle */
 @media (max-width: 768px) {
   .header-socials-group {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 15px;
+  }
+  
+  .header-social-icon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .header-social-icon svg {
+    width: 14px;
+    height: 14px;
   }
 }
+
+@media (max-width: 480px) {
+  .header-socials-group {
+    margin-right: 10px;
+    gap: 6px;
+  }
+  
+  .header-social-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .header-social-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .logo img {
+    height: 38px;
+  }
+}
+
+/* ----------------------------------------------------
+   LEGAL PAGES STYLES (TERMS & PRIVACY)
+---------------------------------------------------- */
+.legal-page-body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-light);
+  font-family: var(--font-main);
+  line-height: 1.8;
+}
+
+.legal-header {
+  height: 90px;
+  border-bottom: 1px solid var(--color-dark-border);
+  display: flex;
+  align-items: center;
+  padding: 0 8%;
+  background-color: rgba(18, 17, 14, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.legal-header .logo img {
+  height: 40px;
+  width: auto;
+}
+
+.legal-content-container {
+  max-width: 800px;
+  margin: 60px auto 100px;
+  padding: 0 24px;
+}
+
+.btn-legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-nevoa);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  transition: var(--transition-fast);
+}
+
+.btn-legal-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: var(--transition-fast);
+}
+
+.btn-legal-back:hover {
+  color: var(--color-la);
+}
+
+.btn-legal-back:hover svg {
+  transform: translateX(-4px);
+}
+
+.legal-title {
+  font-family: var(--font-special);
+  font-size: 3rem;
+  color: var(--color-la);
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.legal-last-updated {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-bottom: 50px;
+  font-family: var(--font-main);
+}
+
+.legal-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.legal-text-block p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.legal-text-block strong {
+  color: var(--color-la);
+  font-weight: 500;
+}
+
+.legal-section-title {
+  font-family: var(--font-special);
+  font-size: 1.4rem;
+  color: var(--color-alvorecer);
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.legal-text-block ul {
+  list-style: none;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legal-text-block ul li {
+  position: relative;
+  color: var(--color-text-muted);
+}
+
+.legal-text-block ul li::before {
+  content: "—";
+  position: absolute;
+  left: -20px;
+  color: var(--color-alvorecer);
+}
+
+@media (max-width: 768px) {
+  .legal-header {
+    height: 80px;
+    padding: 0 5%;
+  }
+  
+  .legal-header .logo img {
+    height: 35px;
+  }
+  
+  .legal-content-container {
+    margin: 40px auto 80px;
+  }
+  
+  .legal-title {
+    font-size: 2.2rem;
+  }
+}
+
 
 /* ----------------------------------------------------
    PROFILE CARD (MANIFESTO / RAFAEL ROCHA)
